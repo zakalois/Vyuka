@@ -3,13 +3,13 @@
     "Vyuka": {
       "commandName": "Project",
       "launchBrowser": true,
-      "launchUrl": "/",
+      "launchUrl": "",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
       "dotnetRunMessages": true,
       "applicationUrl": "http://localhost:5000",
-      "hotReloadEnabled": false
+      "hotReloadEnabled": true
     },
     "Vyuka-Production": {
       "commandName": "Project",

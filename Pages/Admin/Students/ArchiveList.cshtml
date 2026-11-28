@@ -26,13 +26,24 @@
                     <td class="text-start">@s.ArchiveReason</td>
 
                     <td class="text-center">
-                        <a asp-page="/Admin/Students/Restore"
-                           asp-route-id="@s.Id"
-                           class="btn btn-outline-success btn-sm"
-                           title="Obnovit studenta">
-                            <i class="bi bi-arrow-counterclockwise"></i>
-                        </a>
-                    </td>
+
+    <a asp-page="/Admin/Students/Edit"
+   asp-page-handler="ArchiveReport"
+   asp-route-id="@s.Id"
+   class="btn btn-outline-danger btn-sm"
+   title="Archiv PDF"
+   target="_blank">
+    <i class="bi bi-file-earmark-pdf"></i>
+</a>
+
+    <a asp-page="/Admin/Students/Restore"
+       asp-route-id="@s.Id"
+       class="btn btn-outline-success btn-sm"
+       title="Obnovit studenta">
+        <i class="bi bi-arrow-counterclockwise"></i>
+    </a>
+
+</td>
 
             </tr>
         }

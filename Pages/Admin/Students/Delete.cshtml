@@ -1,0 +1,46 @@
+﻿@page "{id:int}"
+@model Vyuka.Pages.Admin.Students.DeleteModel
+
+@{
+    ViewData["Title"] = "Smazání studenta";
+}
+
+<h2 class="text-danger">Smazání studenta</h2>
+
+<div class="alert alert-warning">
+    <strong>Pozor!</strong>
+    Tato operace je nevratná.
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <p>
+            Opravdu chcete smazat studenta:
+        </p>
+
+        <h4>
+            @Model.Student.LastName @Model.Student.FirstName
+        </h4>
+
+        <ul>
+            <li>Lekce: @Model.LessonsCount</li>
+            <li>Plánované lekce: @Model.LessonPlansCount</li>
+            <li>Platby: @Model.PaymentsCount</li>
+            <li>Poznámky: @Model.NotesCount</li>
+        </ul>
+
+        <form method="post">
+            <input type="hidden" asp-for="Student.Id" />
+
+            <button type="submit"
+                    class="btn btn-danger">
+                Smazat studenta natrvalo
+            </button>
+
+            <a asp-page="ArchiveList"
+               class="btn btn-secondary">
+                Zrušit
+            </a>
+        </form>
+    </div>
+</div>

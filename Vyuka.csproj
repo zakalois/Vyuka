@@ -59,10 +59,6 @@
     <PackageReference Include="QuestPDF" Version="2026.9.2" />
   </ItemGroup>
 
-  <ItemGroup>
-    <FrameworkReference Include="Microsoft.AspNetCore.App" />
-  </ItemGroup>
-
   <!-- appsettings + Secrets -->
   <ItemGroup>
     <None Update="appsettings.json" CopyToOutputDirectory="Always" />

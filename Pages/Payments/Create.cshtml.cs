@@ -22,7 +22,8 @@ namespace Vyuka.Pages.Payments
 
         public SelectList StudentList { get; set; } = default!;
 
-        [BindProperty] public int SelectedStudentId { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public int SelectedStudentId { get; set; }
         [BindProperty] public DateTime Date { get; set; } = DateTime.Today;
         [BindProperty] public decimal Amount { get; set; }
         [BindProperty] public decimal HoursPurchased { get; set; }

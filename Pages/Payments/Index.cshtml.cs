@@ -52,11 +52,24 @@ namespace Vyuka.Pages.Payments
         public decimal SelectedStudentLastPaymentAmount { get; set; }
         public decimal SelectedStudentLastPaymentHours { get; set; }
         public decimal SelectedStudentLastPaymentPricePerHour { get; set; }
+        public decimal FilteredTotalPaid { get; set; }
+
+        public decimal FilteredTotalHours { get; set; }
+
+        public int FilteredPaymentsCount { get; set; }
 
         public List<Payment> Payments { get; set; } = new();
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(int? studentId)
         {
+            TempData["PaymentToken"] = Guid.NewGuid().ToString();
+
+            if (studentId.HasValue)
+            {
+                SelectedStudentId = studentId.Value;
+            }
+            ModelState.Clear();
+
             var students = await _context.Students
                 .OrderBy(s => s.LastName)
                 .ThenBy(s => s.FirstName)
@@ -69,10 +82,13 @@ namespace Vyuka.Pages.Payments
                     FullName = $"{s.LastName} {s.FirstName}"
                 }),
                 "Id",
-                "FullName"
+                "FullName",
+                SelectedStudentId
             );
+        
 
-            TotalStudents = await _context.Students.CountAsync();
+
+        TotalStudents = await _context.Students.CountAsync();
             ActiveStudents = await _context.Students.CountAsync(s => s.IsActive);
             InactiveStudents = TotalStudents - ActiveStudents;
 
@@ -108,6 +124,12 @@ namespace Vyuka.Pages.Payments
             Payments = await query
                 .OrderByDescending(p => p.Date)
                 .ToListAsync();
+
+            FilteredPaymentsCount = Payments.Count;
+
+            FilteredTotalPaid = Payments.Sum(p => p.Amount);
+
+            FilteredTotalHours = Payments.Sum(p => p.HoursPurchased);
 
             if (SelectedStudentId > 0)
             {

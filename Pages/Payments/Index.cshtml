@@ -52,17 +52,39 @@
 </div>
 
 <!-- Filtry -->
-<form method="get" class="row g-3 mb-4">
+<form method="get" id="filterForm" class="row g-3 mb-4">
 
     <div class="col-md-4">
         <label class="form-label">Vyber studenta:</label>
         <select asp-for="SelectedStudentId"
                 asp-items="Model.StudentList"
-                class="form-select"
-                onchange="this.form.submit()">
+                class="form-select">
             <option value="0">Všichni studenti</option>
         </select>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const studentSelect =
+                document.getElementById('SelectedStudentId');
+
+            const filterForm =
+                document.getElementById('filterForm');
+
+            if (studentSelect && filterForm instanceof HTMLFormElement) {
+
+                studentSelect.addEventListener('change', function () {
+
+                    filterForm.submit();
+
+                });
+
+            }
+
+        });
+    </script>
+
+
 
     <div class="col-md-3">
         <label class="form-label">Od:</label>
@@ -78,6 +100,29 @@
         <button type="submit" class="btn btn-primary w-100">Filtrovat</button>
     </div>
 
+    <div class="row mt-3">
+        <div class="col-md-12">
+
+            <div class="alert alert-info mb-3">
+
+                <strong>Počet plateb:</strong>
+                @Model.FilteredPaymentsCount
+
+                &nbsp;|&nbsp;
+
+                <strong>Celkem zaplaceno:</strong>
+                @Model.FilteredTotalPaid.ToString("N0") Kč
+
+                &nbsp;|&nbsp;
+
+                <strong>Nakoupené hodiny:</strong>
+                @Model.FilteredTotalHours.ToString("N0")
+
+            </div>
+
+        </div>
+    </div>
+
 </form>
 
 @if (Model.SelectedStudentId > 0)
@@ -85,7 +130,7 @@
     <div class="row mb-4">
         <div class="col-md-6">
             <a asp-page="/Payments/Create"
-               asp-route-studentId="@Model.SelectedStudentId"
+               asp-route-SelectedStudentId="@Model.SelectedStudentId"
                class="btn btn-success w-100 py-2 fs-5">
                 ➕ Přidat platbu
             </a>

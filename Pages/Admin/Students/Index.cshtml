@@ -129,10 +129,13 @@
 </table>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-        tooltipTriggerList.map(function (tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl)
-        })
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const bs = window.bootstrap;
+
+        document
+            .querySelectorAll('[data-bs-toggle="tooltip"]')
+            .forEach(el => new bs.Tooltip(el));
+
     });
 </script>

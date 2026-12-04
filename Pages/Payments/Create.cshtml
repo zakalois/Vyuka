@@ -2,6 +2,7 @@
 @model Vyuka.Pages.Payments.CreateModel
 
 <h1>Přidat platbu</h1>
+<p><strong>DEBUG Student:</strong> @Model.SelectedStudentId</p>
 
 <form method="post">
     <input type="hidden" name="PaymentToken" value="@TempData["PaymentToken"]" />
@@ -56,8 +57,10 @@
         </div>
     </div>
 
-    <button type="submit" class="btn btn-primary" onclick="this.disabled=true; this.form.submit();">
+    <button type="submit"
+            class="btn btn-primary">
         Uložit platbu
     </button>
+
 
 </form>
